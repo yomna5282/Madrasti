@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Madrasti – Gestion scolaire</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Caveat:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#F3F8F5;--sf:#fff;--tx:#10261F;--mu:#587067;--ln:#DCE9E2;--ac:#0F6B52;--ac2:#fff;--rd:#C2410C;--nav:#0E3B2E;--navt:#EAF6EF;--ch:#F5C542;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0B1914;--sf:#12261E;--tx:#E6F2EB;--mu:#9DB8AB;--ln:#1F3B31;--ac:#5FD3A4;--ac2:#0B1914;--rd:#FF9B6B;--nav:#06120E;--navt:#DDF0E6;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 'DM Sans',system-ui,sans-serif;color:var(--tx);background-color:var(--bg);background-image:linear-gradient(var(--ln) 1px,transparent 1px),linear-gradient(90deg,var(--ln) 1px,transparent 1px);background-size:28px 28px}
+#app{min-height:100vh}
+nav{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:.3rem;padding:.7rem 1.2rem 1.4rem;background:var(--nav);color:var(--navt)}
+nav::after{content:'';position:absolute;left:0;right:0;bottom:0;height:12px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 2px,transparent 2px 12px) bottom/100% 12px no-repeat,repeating-linear-gradient(90deg,rgba(255,255,255,.3) 0 1px,transparent 1px 6px) bottom/100% 6px no-repeat}
+nav b{font:700 1.2rem 'Bricolage Grotesque',system-ui,sans-serif;margin-right:1rem}
+nav button{all:unset;cursor:pointer;padding:.35rem .85rem;border-radius:999px;font-size:.88rem;font-weight:500;color:inherit;transition:background .2s}
+nav button:hover{background:rgba(255,255,255,.15);transform:none;box-shadow:none}
+nav button.on{background:var(--ch);color:#2b2100;font-weight:700}
+nav button:last-child{margin-left:auto;border:1px solid rgba(255,255,255,.4)}
+nav button:focus-visible{outline:2px solid var(--ch)}
+main{max-width:1120px;margin:0 auto;padding:1.4rem 1.2rem 3rem}
+main>*{animation:rise .45s ease both}main>:nth-child(2){animation-delay:.05s}main>:nth-child(3){animation-delay:.1s}main>:nth-child(n+4){animation-delay:.15s}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+h1{display:flex;align-items:center;gap:.6rem;font:700 2rem/1.15 'Bricolage Grotesque',system-ui,sans-serif;margin:.2rem 0 1rem}
+h1::before{content:'';width:.55rem;height:1.7rem;background:var(--ch);border-radius:4px;flex:none}
+h2{font-family:'Bricolage Grotesque',system-ui,sans-serif;margin-top:0}
+.mu{color:var(--mu)}.row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:end;margin:.7rem 0}
+label{display:flex;flex-direction:column;gap:.25rem;margin:.5rem 0;font-weight:700;font-size:.9rem}
+input,select,textarea{font:inherit;font-weight:400;width:100%;padding:.5rem .7rem;border:1.5px solid var(--ln);border-radius:10px;background:var(--sf);color:var(--tx)}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid color-mix(in srgb,var(--ac) 45%,transparent);outline-offset:1px}
+button{font:inherit;font-weight:700;cursor:pointer;padding:.5rem 1rem;border-radius:999px;border:1.5px solid var(--ac);background:var(--sf);color:var(--ac);transition:transform .15s,box-shadow .15s}
+button:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(15,107,82,.2)}
+button.pri{background:var(--ac);color:var(--ac2)}button.ghost{border-color:var(--ln);color:var(--tx)}button.dg{border-color:var(--rd);color:var(--rd)}
+.tw{overflow-x:auto;margin:.8rem 0;border-radius:14px;border:1px solid var(--ln);background:var(--sf)}
+table{border-collapse:collapse;width:100%}th,td{padding:.55rem .75rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--ln)}
+th{background:var(--nav);color:var(--navt);font-size:.85rem}tr:nth-child(even) td{background:color-mix(in srgb,var(--ac) 5%,var(--sf))}tr:hover td{background:color-mix(in srgb,var(--ac) 11%,var(--sf))}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:.8rem 1rem;margin:.7rem 0;white-space:pre-wrap;box-shadow:0 6px 18px rgba(16,38,31,.06)}
+.card.new{border-left:5px solid var(--ch)}.card.al{border-left:5px solid var(--rd)}
+.bx{white-space:normal}.bx>b{display:block;margin-bottom:.5rem;font:700 1.1rem 'Bricolage Grotesque',system-ui,sans-serif}.bx ul{margin:.2rem 0;padding-left:1.2rem}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;margin:.8rem 0}
+.st div{background:var(--sf);border:1px solid var(--ln);border-top:5px solid var(--ac);border-radius:14px;padding:.8rem 1rem;color:var(--mu);font-size:.85rem;transition:transform .2s,box-shadow .2s}
+.st div:hover{transform:translateY(-4px);box-shadow:0 10px 22px rgba(16,38,31,.12)}
+.st div:nth-child(2){border-top-color:var(--ch)}.st div:nth-child(3){border-top-color:#3B82C4}.st div:nth-child(4){border-top-color:var(--rd)}
+.st b{display:block;font:700 1.9rem/1.2 'Bricolage Grotesque',system-ui,sans-serif;color:var(--tx)}
+.br{display:grid;grid-template-columns:minmax(80px,170px) 1fr minmax(60px,100px);gap:.6rem;align-items:center;margin:.35rem 0;font-size:.9rem}
+.br i{display:block;height:12px;width:var(--w);border-radius:8px;background:var(--ac);animation:grow .9s cubic-bezier(.2,.9,.3,1) both}.br i.w{background:#F59E0B}.br i.ok{background:#16A34A}.br i.lo{background:#3B82C4}.br b{text-align:right}
+@keyframes grow{from{width:0}}
+.wk th{white-space:nowrap}.wk td{padding:.35rem;min-width:125px}
+.sl{border-radius:12px;padding:.4rem .55rem;font-size:.84rem;line-height:1.3;background:color-mix(in srgb,hsl(var(--h) 75% 55%) 22%,var(--sf));border-left:4px solid hsl(var(--h) 65% 45%);transition:transform .18s}.sl:hover{transform:scale(1.04)}.sl b{display:block}
+dialog{border:none;border-radius:20px;background:var(--sf);color:var(--tx);max-width:580px;width:92%;box-shadow:0 30px 70px rgba(0,0,0,.35);padding:1.4rem}dialog::backdrop{background:rgba(6,18,14,.6)}dialog[open]{animation:rise .3s ease}
+#toast{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);background:var(--nav);color:var(--navt);padding:.65rem 1.1rem;border-radius:999px;z-index:9;max-width:90%;border:2px solid var(--ch);animation:tup .3s}
+@keyframes tup{from{opacity:0;transform:translate(-50%,16px)}}
+.lg{position:relative;z-index:1;max-width:430px;margin:8vh auto;padding:1.6rem;background:#17382D;color:#EAF6EF;border:10px solid #9A6B3A;border-radius:14px;box-shadow:inset 0 0 50px rgba(0,0,0,.4),0 24px 50px rgba(0,0,0,.25)}
+.lg h1{display:block;font:700 3.2rem/1 'Caveat','Bricolage Grotesque',cursive;color:#fff}.lg h1::before{display:none}
+.lg h1::after{content:'';display:block;width:7rem;height:5px;margin-top:.3rem;border-radius:4px;background:var(--ch);transform:rotate(-1.5deg)}
+.lg .mu{color:#B9D3C6}.lg label{color:#EAF6EF}
+.lg input,.lg select{background:rgba(255,255,255,.08);border:1.5px dashed rgba(234,246,239,.5);color:#fff}.lg select option{color:#10261F;background:#fff}
+.lg button.pri{background:var(--ch);color:#2b2100;border-color:var(--ch)}.lg button.ghost{background:transparent;color:#EAF6EF;border-color:rgba(234,246,239,.45)}
+.fl{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.fl i{position:absolute;font-style:normal;font:700 clamp(2.4rem,7vw,5rem) 'Caveat',serif;color:color-mix(in srgb,var(--ac) 38%,transparent);animation:fl 8s ease-in-out infinite alternate}
+@keyframes fl{from{transform:translateY(0) rotate(-6deg)}to{transform:translateY(-28px) rotate(8deg)}}
+@media(max-width:700px){main{padding:1rem .8rem}nav{padding:.6rem .7rem 1.3rem}nav b{width:100%}h1{font-size:1.6rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{nav,.noprint{display:none!important}body{background:#fff}main{padding:0}}
+</style>
+</head><body>
+<div id="app"></div><dialog id="d"></dialog><div id="toast" hidden></div>
+<script>
+const $=s=>document.querySelector(s),KEY='madrasti_v1';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const newId=()=>Math.random().toString(36).slice(2,9),now=()=>new Date().toISOString().slice(0,16).replace('T',' '),today=()=>new Date().toISOString().slice(0,10);
+let S,DB,SLUG,me=null,view='',ui={tab:'in',tri:'Tous'};
+const seedOld=()=>({annee:'2026-2027',tarif:1500,log:[],
+users:[{id:'u1',role:'admin',nom:'Mme Leïla Mansour (Direction)',login:'admin',pwd:'admin'},{id:'u2',role:'teacher',nom:'Mme Sana Ben Ali',login:'prof',pwd:'prof'},{id:'u5',role:'teacher',nom:'M. Slim Gharbi',login:'prof2',pwd:'prof2'},{id:'u3',role:'parent',nom:'M. Karim Trabelsi',login:'parent',pwd:'parent'},{id:'u6',role:'parent',nom:'Mme Nour Khelifi',login:'parent2',pwd:'parent2'},{id:'u4',role:'compta',nom:'Mme Rim Jaziri',login:'compta',pwd:'compta'}],
+classes:[{id:'c1',niveau:'CP',section:'A',cap:25,profId:'u2',annee:'2026-2027'},{id:'c2',niveau:'CE1',section:'A',cap:25,profId:'u5',annee:'2026-2027'}],
+matieres:[{id:'m1',nom:'Arabe',coef:3,niveau:'CP'},{id:'m2',nom:'Français',coef:3,niveau:'CP'},{id:'m3',nom:'Mathématiques',coef:3,niveau:'CP'},{id:'m4',nom:'Éveil scientifique',coef:1,niveau:'CP'}],
+eleves:[{id:'e1',nom:'Yassine Trabelsi',classeId:'c1',parentId:'u3',login:'eleve',pwd:'eleve'},{id:'e2',nom:'Mariem Trabelsi',classeId:'c1',parentId:'u3',login:'',pwd:''},{id:'e3',nom:'Adam Khelifi',classeId:'c2',parentId:'u6',login:'',pwd:''}],
+salles:[{id:'s1',nom:'Salle 1',cap:25,dispo:'Disponible'},{id:'s2',nom:'Salle 2',cap:25,dispo:'Disponible'}],
+creneaux:[{id:'x1',classeId:'c1',matiereId:'m1',profId:'u2',salleId:'s1',jour:'Lundi',debut:'08:00',fin:'09:00'},{id:'x2',classeId:'c1',matiereId:'m3',profId:'u2',salleId:'s1',jour:'Lundi',debut:'09:00',fin:'10:00'}],
+notes:[{id:'n1',eleveId:'e1',matiereId:'m1',titre:'Contrôle 1',valeur:15,trim:'T1',annee:'2026-2027'},{id:'n2',eleveId:'e1',matiereId:'m3',titre:'Contrôle 1',valeur:17,trim:'T1',annee:'2026-2027'},{id:'n3',eleveId:'e1',matiereId:'m2',titre:'Dictée',valeur:13,trim:'T1',annee:'2026-2027'},{id:'n4',eleveId:'e2',matiereId:'m3',titre:'Contrôle 1',valeur:18,trim:'T1',annee:'2026-2027'}],
+paiements:[{id:'p1',eleveId:'e1',montant:700,mode:'Espèces',date:'2026-09-15',annee:'2026-2027'}],
+devoirs:[{id:'d1',titre:'Exercices de calcul',desc:'Page 24, exercices 1 à 5.',matiereId:'m3',classeId:'c1',due:'2026-12-20',profId:'u2'}],depots:[],msgs:[]});
+const seed=()=>{const Y='2026-2027',U=[{id:'u1',role:'admin',nom:'Mme Leïla Mansour (Direction)',login:'admin',pwd:'admin'},{id:'u4',role:'compta',nom:'Mme Rim Jaziri',login:'compta',pwd:'compta'}],C=[],M=[],El=[],Sa=[],X=[],N=[],P=[],D=[],Dp=[];
+['Mme Sana Ben Ali','M. Slim Gharbi','Mme Hanen Toumi','M. Fathi Ouertani','Mme Salwa Karray','M. Marwen Dhaouadi','Mme Chaima Rekik'].forEach((nom,i)=>{const l=i?'prof'+(i+1):'prof';U.push({id:'t'+i,role:'teacher',nom,login:l,pwd:l})});
+['M. Karim Trabelsi','Mme Nour Khelifi','M. Walid Ben Salah','Mme Inès Jebali','M. Anis Hammami','Mme Hela Chaabane','M. Mehdi Ayari','Mme Sarra Dridi','M. Ramzi Bouazizi','Mme Olfa Sassi','M. Nabil Mejri','Mme Amel Zouari'].forEach((nom,i)=>{const l=i?'parent'+(i+1):'parent';U.push({id:'q'+i,role:'parent',nom,login:l,pwd:l})});
+['CP','CE1','CE2','CM1','CM2'].forEach((niveau,i)=>C.push({id:'c'+i,niveau,section:'A',cap:25,profId:'t'+i,annee:Y}));
+[['Arabe',3],['Français',3],['Mathématiques',3],['Éveil scientifique',1],['Éducation islamique',1],['Anglais',1],['Informatique',1],['Éducation physique',1],['Arts plastiques',1]].forEach(([nom,coef],i)=>M.push({id:'m'+i,nom,coef,niveau:'Tous'}));
+[['Salle 1',25],['Salle 2',25],['Salle 3',25],['Salle 4',25],['Salle 5',25],['Salle informatique',20],['Cour de sport',60]].forEach(([nom,cap],i)=>Sa.push({id:'s'+i,nom,cap,dispo:'Disponible'}));
+[['Yassine Trabelsi',0,0],['Lina Ben Salah',0,2],['Omar Jebali',0,3],['Maya Hammami',0,4],['Adam Khelifi',1,1],['Mariem Trabelsi',1,0],['Ghofrane Chaabane',1,5],['Aziz Ayari',1,6],['Eya Dridi',2,7],['Skander Bouazizi',2,8],['Rania Sassi',2,9],['Hedi Mejri',2,10],['Nour Zouari',3,11],['Ahmed Ben Salah',3,2],['Sirine Jebali',3,3],['Bilel Hammami',3,4],['Malek Chaabane',4,5],['Yasmine Ayari',4,6],['Fares Dridi',4,7],['Inès Bouazizi',4,8]].forEach(([nom,c,p],i)=>El.push({id:'e'+i,nom,classeId:'c'+c,parentId:'q'+p,login:i?'':'eleve',pwd:i?'':'eleve'}));
+const SL=[['08:00','09:00'],['09:00','10:00'],['10:15','11:15'],['11:15','12:15'],['13:30','14:30']];let xn=0;
+['Lundi','Mardi','Mercredi','Jeudi','Vendredi'].forEach((jour,d)=>{for(let s=0;s<(d==4?4:5);s++)for(let c=0;c<5;c++){let m,t;
+ if((d==0||d==2)&&c==(s+d)%5){m=d==0?5:6;t='t5'}else if((d==1||d==3)&&c==(s+d+2)%5){m=d==1?7:8;t='t6'}else{m=(d*5+s+c)%5;t='t'+c}
+ X.push({id:'x'+xn++,classeId:'c'+c,matiereId:'m'+m,profId:t,salleId:m==6?'s5':m==7?'s6':'s'+c,jour,debut:SL[s][0],fin:SL[s][1]})}});
+El.forEach((e,i)=>{[0,1,2,3,4,5].forEach(j=>[1,2].forEach(k=>N.push({id:'n'+N.length,eleveId:e.id,matiereId:'m'+j,titre:'Contrôle '+k,valeur:9.5+((i*7+j*11+k*5)%17)/2,trim:'T1',annee:Y})));
+ const pay=e.nom=='Lina Ben Salah'?[500]:e.nom=='Hedi Mejri'?[]:i%2?[800,700]:[1500];
+ pay.forEach((montant,k)=>P.push({id:'p'+P.length,eleveId:e.id,montant,mode:['Espèces','Virement','Mobile money'][(i+k)%3],date:'2026-09-'+String(5+((i+k*4)%24)).padStart(2,'0'),annee:Y}))});
+D.push({id:'d0',titre:'Exercices de calcul',desc:'Page 24, exercices 1 à 5.',matiereId:'m2',classeId:'c0',due:'2026-12-20',profId:'t0'},{id:'d1',titre:'Dictée à préparer',desc:'Apprendre les mots de la leçon 6.',matiereId:'m1',classeId:'c0',due:'2026-11-05',profId:'t0',corrige:'Voir le cahier de leçons, page 31.'});
+for(let c=1;c<5;c++)D.push({id:'d'+(c+1),titre:'Lecture et résumé',desc:'Lire le texte puis écrire un résumé de cinq lignes.',matiereId:'m1',classeId:'c'+c,due:'2026-12-1'+c,profId:'t'+c});
+Dp.push({id:'dp0',devoirId:'d1',eleveId:'e0',texte:'Voici ma dictée.',fichier:'dictee.pdf',date:'2026-11-04 18:20',retard:false,note:16,comm:'Très bien, continue ainsi !'});
+return{annee:Y,tarif:1500,log:[],users:U,classes:C,matieres:M,eleves:El,salles:Sa,creneaux:X,notes:N,paiements:P,devoirs:D,depots:Dp,msgs:[{id:'g1',from:'u1',to:'all',subj:'Bienvenue pour l’année 2026-2027',body:'Chers parents, chers enseignants, la rentrée s’est bien passée. Réunion parents-professeurs le 20 novembre à 16h.',date:'2026-11-02 09:00',rd:[],hid:[]}]}};
+const clList=()=>me.role=='teacher'?null:['parent','student'].includes(me.role)?[...new Set(kidCls())]:S.classes.map(c=>c.id);
+const curCl=()=>{const l=clList();return l?(l.includes(ui.cl)?ui.cl:l[0]):null};
+function anim(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;document.querySelectorAll('.st b').forEach(b=>{const m=b.textContent.match(/^(\d+)(.*)$/);if(!m)return;const n=+m[1],t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/900);b.textContent=Math.round(n*(1-Math.pow(1-p,3)))+m[2];if(p<1)requestAnimationFrame(f)})(t0)})}
+const MAP2={Trabelsi:'Ferchichi',Khelifi:'Gharsalli','Ben Salah':'Mkaddem',Jebali:'Hamrouni',Hammami:'Louati',Chaabane:'Mahjoub',Ayari:'Brahmi',Dridi:'Selmi',Bouazizi:'Nasri',Sassi:'Belhaj',Mejri:'Khadhraoui',Zouari:'Ferjani','Ben Ali':'Ben Amor',Gharbi:'Haddad',Toumi:'Zarrouk',Ouertani:'Lakhal',Karray:'Msaddak',Dhaouadi:'Chebil',Rekik:'Cherif'};
+// Complète une école de démonstration : directeur, absences, historique, annonces, élèves à risque
+function finish(s,nom,plan,an,dn){Object.assign(s,{nom,plan,actif:true,hist:{'2022-2023':14,'2023-2024':16,'2024-2025':17,'2025-2026':19,'2026-2027':s.eleves.length}});
+ s.users.find(u=>u.id=='u1').nom=an;s.users.push({id:'u7',role:'director',nom:dn,login:'directeur',pwd:'directeur'});
+ [4,6,6,6,20].forEach((c,i)=>s.classes[i].cap=c);
+ s.absences=[];s.eleves.forEach((e,i)=>{const n=(i*3)%5+(i%7==0?5:0);for(let k=0;k<n;k++)s.absences.push({id:'a'+s.absences.length,eleveId:e.id,date:new Date(Date.UTC(2026,8,14+k*(i%4+3))).toISOString().slice(0,10),type:k%4==3?'Retard':'Absence',justifie:(i+k)%3?'Oui':'Non'})});
+ s.notes.forEach(n=>{if(n.eleveId=='e7'||n.eleveId=='e14')n.valeur=Math.max(4,n.valeur-6)});
+ for(let k=0;k<3;k++)s.msgs.push({id:'g'+(k+2),from:'u1',to:'role:parent',subj:['Réunion parents-professeurs','Calendrier des examens','Sortie pédagogique'][k],body:'Information importante de la direction.',date:'2026-11-0'+(k+3)+' 09:00',rd:s.users.filter(u=>u.role=='parent'&&+u.id.slice(1)%4&&(+u.id.slice(1)+k)%3).map(u=>u.id),hid:[]});
+ return s}
+function blank(nom,plan,annee,tarif,an,al,ap){return{nom,plan,actif:true,annee,tarif,log:[],hist:{[annee]:0},users:[{id:'u1',role:'admin',nom:an,login:al,pwd:ap},{id:'u7',role:'director',nom:'Directeur',login:'directeur',pwd:ap}],classes:[],matieres:[],eleves:[],salles:[],creneaux:[],notes:[],paiements:[],devoirs:[],depots:[],absences:[],msgs:[]}}
+function seedDB(){return{sa:{login:'superadmin',pwd:'superadmin'},ecoles:{
+ 'abou-el-kacem-chebbi':finish(seed(),'École Abou El Kacem Chebbi','Premium','Mme Leïla Mansour (Administratrice)','M. Hédi Karoui (Directeur)'),
+ 'ibn-khaldoun':finish(JSON.parse(JSON.stringify(seed()).replace(/Trabelsi|Khelifi|Ben Salah|Jebali|Hammami|Chaabane|Ayari|Dridi|Bouazizi|Sassi|Mejri|Zouari|Ben Ali|Gharbi|Toumi|Ouertani|Karray|Dhaouadi|Rekik/g,m=>MAP2[m])),'École Ibn Khaldoun','Standard','M. Tarek Ben Youssef (Administrateur)','Mme Salma Jlassi (Directrice)')}}}
+function load(){try{DB=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!DB)DB=seedDB()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}}
+const log=a=>{if(!S)return;S.log.unshift({d:now(),u:me?me.nom:'?',a});S.log=S.log.slice(0,200)};
+function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,3500)}
+const dlg=h=>{$('#d').innerHTML=h;$('#d').showModal()},closeD=()=>$('#d').close();
+function ask(msg,cb){window._cb=cb;dlg(`<h2>Confirmation</h2><p>${esc(msg)}</p><div class=row><button class=ghost onclick=closeD()>Annuler</button><button class=pri onclick="closeD();_cb()">Confirmer</button></div>`)}
+/* ---------- données ---------- */
+const COLL={parents:'users',profs:'users'},NAME={classes:r=>r.niveau+' '+r.section,matieres:r=>r.nom,eleves:r=>r.nom,salles:r=>r.nom,parents:r=>r.nom,profs:r=>r.nom};
+const rows=k=>{let a=S[COLL[k]||k];return k=='parents'?a.filter(u=>u.role=='parent'):k=='profs'?a.filter(u=>u.role=='teacher'):a};
+const lab=(k,i)=>{const r=rows(k).find(x=>x.id==i);return r?NAME[k](r):'—'};
+const kids=()=>me.role=='parent'?S.eleves.filter(e=>e.parentId==me.id):me.role=='student'?S.eleves.filter(e=>e.id==me.id):[];
+const kidIds=()=>kids().map(e=>e.id),kidCls=()=>kids().map(e=>e.classeId);
+const due=e=>S.tarif-S.paiements.filter(p=>p.eleveId==e).reduce((a,p)=>a+p.montant,0);
+const accts=()=>[...S.users.map(u=>({id:u.id,nom:u.nom,role:u.role})),...S.eleves.filter(e=>e.login).map(e=>({id:e.id,nom:e.nom+' (élève)',role:'student'}))];
+const nomOf=i=>(accts().find(a=>a.id==i)||{nom:'?'}).nom;
+const send=(from,to,subj,body)=>S.msgs.push({id:newId(),from,to,subj,body,date:now(),rd:[],hid:[]});
+const uniq=r=>r.login&&[...S.users,...S.eleves].some(x=>x.id!=r.id&&x.login==r.login)?'Cet identifiant est déjà utilisé.':'';
+const A=['admin'],J=['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+const E={
+classes:{t:'Classes',w:A,ann:1,f:[['niveau','Niveau'],['section','Section'],['cap','Capacité max.','number'],['profId','Enseignant titulaire','profs']],c:['niveau','section','cap','profId','annee'],ref:r=>S.eleves.some(e=>e.classeId==r.id)&&'des élèves y sont encore affectés (réaffectez-les d’abord)'},
+matieres:{t:'Matières',w:A,f:[['nom','Nom'],['coef','Coefficient','number'],['niveau','Niveau']],c:['nom','coef','niveau'],ref:r=>(S.notes.some(n=>n.matiereId==r.id)||S.creneaux.some(c=>c.matiereId==r.id))&&'des notes ou des cours y sont rattachés'},
+salles:{t:'Salles',w:A,f:[['nom','Nom'],['cap','Capacité','number'],['dispo','Disponibilité',['Disponible','Indisponible']]],c:['nom','cap','dispo'],ref:r=>S.creneaux.some(c=>c.salleId==r.id)&&'elle est utilisée dans l’emploi du temps'},
+eleves:{t:'Élèves',w:A,f:[['nom','Nom complet'],['classeId','Classe','classes'],['parentId','Parent','parents'],['login','Identifiant élève','text','o'],['pwd','Mot de passe élève','text','o']],c:['nom','classeId','parentId'],
+ chk:r=>{const c=S.classes.find(x=>x.id==r.classeId);if(c&&S.eleves.filter(e=>e.classeId==c.id&&e.id!=r.id).length>=c.cap)return`Classe complète (${c.cap} élèves max.).`;return uniq(r)},
+ ref:r=>(S.notes.some(n=>n.eleveId==r.id)||S.paiements.some(p=>p.eleveId==r.id))&&'des notes ou paiements sont liés à cet élève'},
+profs:{t:'Enseignants',w:A,def:()=>({role:'teacher'}),f:[['nom','Nom complet'],['login','Identifiant'],['pwd','Mot de passe']],c:['nom','login'],chk:uniq,ref:r=>(S.classes.some(c=>c.profId==r.id)||S.creneaux.some(c=>c.profId==r.id)||S.devoirs.some(d=>d.profId==r.id))&&'il est affecté à des classes, cours ou devoirs'},
+parents:{t:'Parents',w:A,def:()=>({role:'parent'}),f:[['nom','Nom complet'],['login','Identifiant'],['pwd','Mot de passe']],c:['nom','login'],chk:uniq,ref:r=>S.eleves.some(e=>e.parentId==r.id)&&'des élèves lui sont rattachés'},
+creneaux:{t:'Emploi du temps',w:A,f:[['classeId','Classe','classes'],['matiereId','Matière','matieres'],['profId','Enseignant','profs'],['salleId','Salle','salles'],['jour','Jour',J],['debut','Début','time'],['fin','Fin','time']],c:['jour','debut','fin','classeId','matiereId','profId','salleId'],
+ sort:(a,b)=>J.indexOf(a.jour)-J.indexOf(b.jour)||a.debut.localeCompare(b.debut),
+ grid:1,vis:r=>{const c=curCl();return c?r.classeId==c:r.profId==me.id},
+ top:()=>{const l=clList(),c=curCl(),rs=S.creneaux.filter(r=>c?r.classeId==c:r.profId==me.id),sl=[...new Set(rs.map(r=>r.debut+'-'+r.fin))].sort(),days=J.filter(j=>rs.some(r=>r.jour==j)),hue=id=>[...id].reduce((a,x)=>a+x.charCodeAt(0),0)*47%360;
+  return(l&&l.length>1?`<label class=noprint>Classe<select onchange="ui.cl=this.value;render()">${l.map(x=>`<option value=${x} ${x==c?'selected':''}>${esc(lab('classes',x))}</option>`).join('')}</select></label>`:'')+(rs.length?`<div class="tw wk"><table><tr><th>Horaire${days.map(j=>`<th>${j}`).join('')}</tr>${sl.map(s=>{const[a,b]=s.split('-');return`<tr><th>${a}<br>${b}${days.map(j=>{const r=rs.find(x=>x.jour==j&&x.debut==a);return r?`<td><div class=sl style="--h:${hue(r.matiereId)}"><b>${esc(lab('matieres',r.matiereId))}</b>${c?esc(lab('profs',r.profId)):esc(lab('classes',r.classeId))}<br>${esc(lab('salles',r.salleId))}</div>`:'<td>'}).join('')}</tr>`}).join('')}</table></div>`:'')},
+ chk:r=>{if(r.debut>=r.fin)return'L’heure de fin doit suivre le début.';const x=S.creneaux.find(o=>o.id!=r.id&&o.jour==r.jour&&o.debut<r.fin&&r.debut<o.fin&&(o.profId==r.profId||o.salleId==r.salleId||o.classeId==r.classeId));if(x)return`Conflit : ${x.profId==r.profId?'enseignant':x.salleId==r.salleId?'salle':'classe'} déjà occupé(e) de ${x.debut} à ${x.fin}.`}},
+notes:{t:'Notes',w:['admin','teacher'],ann:1,f:[['eleveId','Élève','eleves'],['matiereId','Matière','matieres'],['titre','Évaluation'],['valeur','Note /20','number'],['trim','Trimestre',['T1','T2','T3']]],c:['eleveId','matiereId','titre','valeur','trim'],
+ vis:r=>['parent','student'].includes(me.role)?kidIds().includes(r.eleveId):true,chk:r=>r.valeur<0||r.valeur>20?'La note doit être comprise entre 0 et 20.':''},
+paiements:{t:'Paiements',w:['admin','compta'],ann:1,f:[['eleveId','Élève','eleves'],['montant','Montant (DT)','number'],['mode','Mode',['Espèces','Virement','Mobile money']],['date','Date','date']],c:['eleveId','montant','mode','date','annee'],
+ vis:r=>me.role=='parent'?kidIds().includes(r.eleveId):true,chk:r=>r.montant<=0?'Le montant doit être positif.':'',
+ act:r=>`<button class=ghost onclick="receipt('${r.id}')">Reçu</button>`,
+ top:()=>['admin','compta'].includes(me.role)?`<div class=tw><table><tr><th>Élève<th>Tarif<th>Payé<th>Solde restant</tr>${S.eleves.map(e=>`<tr><td>${esc(e.nom)}<td>${S.tarif} DT<td>${S.tarif-due(e.id)} DT<td>${due(e.id)>0?`<b style="color:var(--rd)">${due(e.id)} DT</b>`:'Soldé'}</tr>`).join('')}</table></div><p><button class=ghost onclick=relances()>Envoyer une relance aux impayés</button></p>`:'',
+ after:r=>{const e=S.eleves.find(x=>x.id==r.eleveId);if(e&&e.parentId){send(me.id,e.parentId,'Paiement reçu – '+e.nom,`Montant payé : ${r.montant} DT\nDate : ${r.date} · Mode : ${r.mode}\nNouveau solde restant : ${due(e.id)} DT\nReçu n° ${r.id} : rubrique Paiements, bouton « Reçu ».`);log(`Message de paiement envoyé à ${nomOf(e.parentId)} (statut : envoyé)`);toast('Paiement enregistré · message envoyé au parent')}}},
+devoirs:{t:'Devoirs',w:['admin','teacher'],soft:1,def:()=>({profId:me.id}),f:[['titre','Titre'],['desc','Description','text'],['matiereId','Matière','matieres'],['classeId','Classe','classes'],['due','Date de remise','date']],c:['titre','matiereId','classeId','due'],
+ vis:r=>me.role=='teacher'?r.profId==me.id:['parent','student'].includes(me.role)?kidCls().includes(r.classeId):true,
+ ref:r=>S.depots.some(d=>d.devoirId==r.id)&&'des travaux d’élèves ont déjà été déposés',
+ act:r=>`<button class=ghost onclick="depots('${r.id}')">${me.role=='student'?'Mon travail':me.role=='parent'?'Suivi':'Dépôts ('+S.depots.filter(d=>d.devoirId==r.id).length+')'}</button>`,
+ after:r=>S.eleves.filter(e=>e.classeId==r.classeId).forEach(e=>{[e.parentId,e.login&&e.id].filter(Boolean).forEach(t=>send(me.id,t,'Nouveau devoir : '+r.titre,`${r.desc}\nÀ rendre avant le ${r.due}.`))})}};
+E.absences={t:'Absences et retards',w:['admin','teacher'],f:[['eleveId','Élève','eleves'],['date','Date','date'],['type','Type',['Absence','Retard']],['justifie','Justifiée',['Non','Oui']]],c:['eleveId','date','type','justifie'],sort:(a,b)=>b.date.localeCompare(a.date),vis:r=>['parent','student'].includes(me.role)?kidIds().includes(r.eleveId):true,act:r=>me.role=='parent'&&r.justifie=='Non'?`<button class=ghost onclick="justif('${r.id}')">Justifier</button>`:''};
+function justif(id){S.absences.find(a=>a.id==id).justifie='Oui';log('Absence justifiée par le parent');save();render()}
+/* ---------- BI : aide à la décision ---------- */
+const sum=a=>a.reduce((x,y)=>x+y,0),avg=a=>a.length?sum(a)/a.length:null,pct=(a,b)=>b?Math.round(a/b*100):0,H=()=>S.hist||{[S.annee]:S.eleves.length};
+const kp=a=>`<div class=st>${a.map(([l,v])=>`<div><b>${v}</b>${l}</div>`).join('')}</div>`;
+const br=(l,v,mx,t,c='')=>`<div class=br><span>${esc(l)}</span><i class="${c}" style="--w:${mx?Math.max(2,Math.round(v/mx*100)):0}%"></i><b>${t??v}</b></div>`;
+const box=(h,b,c='')=>`<div class="card bx ${c}"><b>${h}</b>${b||'<p class=mu>Pas encore de données.</p>'}</div>`;
+const gm=e=>calc(e).g,absN=(e,j)=>S.absences.filter(a=>a.eleveId==e&&a.type=='Absence'&&(!j||a.justifie==j)).length,hrs=r=>{const m=t=>+t.slice(0,2)*60+ +t.slice(3);return(m(r.fin)-m(r.debut))/60};
+const corr=(a,b)=>{if(a.length<3)return null;const ma=avg(a),mb=avg(b),d=Math.sqrt(sum(a.map(x=>(x-ma)**2))*sum(b.map(x=>(x-mb)**2)));return d?sum(a.map((x,i)=>(x-ma)*(b[i]-mb)))/d:null};
+const tbl=(h,r)=>`<div class=tw><table><tr>${h.map(x=>`<th>${x}`).join('')}</tr>${r.map(x=>`<tr>${x.map(c=>`<td>${c}`).join('')}</tr>`).join('')}</table></div>`;
+function dClasses(){return S.classes.map(c=>{const n=S.eleves.filter(e=>e.classeId==c.id).length;return{c,n,p:pct(n,c.cap)}})}
+function tGen(){const cl=dClasses(),h=H(),mx=Math.max(...Object.values(h),1),niv={};cl.forEach(x=>niv[x.c.niveau]=(niv[x.c.niveau]||0)+x.n);
+ return kp([['Élèves',S.eleves.length],['Enseignants',S.users.filter(u=>u.role=='teacher').length],['Classes',S.classes.length],['Remplissage',pct(S.eleves.length,sum(cl.map(x=>x.c.cap)))+'%']])
+ +box('Effectifs et capacité par classe',cl.map(x=>br(lab('classes',x.c.id),x.n,x.c.cap,`${x.n}/${x.c.cap} (${x.p}%)`,x.p>90?'w':x.p<40?'lo':'ok')).join(''))
+ +box('Répartition des élèves par niveau',Object.entries(niv).map(([k,v])=>br(k,v,S.eleves.length)).join(''))
+ +box('Évolution des inscriptions par année scolaire',Object.entries(h).map(([a,n])=>br(a,n,mx)).join(''))
+ +cl.filter(x=>x.p>90||x.p<40).map(x=>box('⚠ Alerte',`Classe ${esc(lab('classes',x.c.id))} : ${x.p>90?'surchargée':'sous-remplie'} (${x.p} % de la capacité).`,'al')).join('')}
+function tFin(){const att=S.tarif*S.eleves.length,enc=sum(S.paiements.map(p=>p.montant)),rest=Math.max(0,att-enc),m={};
+ S.paiements.forEach(p=>{const k=p.date.slice(0,7);m[k]=(m[k]||0)+p.montant});const ms=Object.entries(m).sort(),mx=Math.max(...ms.map(x=>x[1]),1),moy=ms.length?enc/ms.length:0;
+ const prev=[1,2,3].map(i=>Math.round(Math.min(moy,Math.max(0,rest-moy*(i-1))))),ret=S.eleves.filter(e=>due(e.id)>0).sort((a,b)=>due(b.id)-due(a.id));
+ return kp([['Frais attendus',att+' DT'],['Encaissé',enc+' DT'],['Restant',rest+' DT'],['Recouvrement',pct(enc,att)+'%']])
+ +box('Évolution mensuelle des recettes',ms.map(([k,v])=>br(k,v,mx,v+' DT')).join(''))
+ +box('Prévision des 3 prochains mois (rythme observé)',prev.map((v,i)=>br('Mois +'+(i+1),v,mx,v+' DT','lo')).join(''))
+ +box(`Parents en retard de paiement (${ret.length})`,ret.length?tbl(['Parent','Élève','Solde'],ret.map(e=>[esc(lab('parents',e.parentId)),esc(e.nom),`<b>${due(e.id)} DT</b>`])):'<p>Aucun retard.</p>')}
+function tPed(){const g=S.eleves.map(e=>({e,g:gm(e.id)})).filter(x=>x.g!=null),dif=g.filter(x=>x.g<10).sort((a,b)=>a.g-b.g);
+ const cl=S.classes.map(c=>({c,g:avg(g.filter(x=>x.e.classeId==c.id).map(x=>x.g))})).filter(x=>x.g!=null),mt=S.matieres.map(m=>({m,g:avg(S.notes.filter(n=>n.matiereId==m.id).map(n=>n.valeur))})).filter(x=>x.g!=null).sort((a,b)=>b.g-a.g),tr=['T1','T2','T3'].map(t=>[t,avg(S.notes.filter(n=>n.trim==t).map(n=>n.valeur))]).filter(x=>x[1]!=null);
+ return kp([['Moyenne générale',f2(avg(g.map(x=>x.g)))],['Taux de réussite',pct(g.length-dif.length,g.length)+'%'],['Taux d’échec',pct(dif.length,g.length)+'%'],['En difficulté',dif.length]])
+ +box('Moyenne par classe',cl.map(x=>br(lab('classes',x.c.id),x.g,20,f2(x.g),x.g<10?'w':'ok')).join(''))
+ +box('Classement des matières',mt.map(x=>br(x.m.nom,x.g,20,f2(x.g),x.g<10?'w':'ok')).join(''))
+ +box('Évolution par trimestre',tr.map(([t,v])=>br(t,v,20,f2(v))).join(''))
+ +box('Élèves nécessitant un accompagnement',dif.length?tbl(['Élève','Classe','Moyenne'],dif.map(x=>[esc(x.e.nom),esc(lab('classes',x.e.classeId)),`<b>${f2(x.g)}</b>`])):'<p>Aucun élève sous 10/20.</p>')}
+function tAbs(){const ab=S.absences.filter(a=>a.type=='Absence'),nj=ab.filter(a=>a.justifie=='Non').length,m={};ab.forEach(a=>{const k=a.date.slice(0,7);m[k]=(m[k]||0)+1});
+ const par=S.eleves.map(e=>({e,n:absN(e.id)})),top=par.filter(x=>x.n>=4).sort((a,b)=>b.n-a.n),cl=S.classes.map(c=>{const es=S.eleves.filter(e=>e.classeId==c.id);return{c,v:es.length?sum(es.map(e=>absN(e.id)))/es.length:0}}),mc=Math.max(...cl.map(x=>x.v),1),mm=Math.max(...Object.values(m),1);
+ const pr=par.map(x=>[x.n,gm(x.e.id)]).filter(p=>p[1]!=null),r=corr(pr.map(p=>p[0]),pr.map(p=>p[1]));
+ return kp([['Absences',ab.length],['Non justifiées',nj],['Justifiées',ab.length-nj],['Absentéisme (60 j)',pct(ab.length,S.eleves.length*60)+'%']])
+ +box('Absences moyennes par élève et par classe',cl.map(x=>br(lab('classes',x.c.id),x.v,mc,x.v.toFixed(1),x.v>3?'w':'ok')).join(''))
+ +box('Évolution mensuelle',Object.entries(m).sort().map(([k,v])=>br(k,v,mm)).join(''))
+ +box('Élèves aux absences répétées (≥ 4)',top.length?tbl(['Élève','Classe','Absences'],top.map(x=>[esc(x.e.nom),esc(lab('classes',x.e.classeId)),`<b>${x.n}</b>`])):'<p>Aucun.</p>')
+ +box('Absentéisme et résultats scolaires',r==null?'':`Corrélation absences / moyenne : <b>${r.toFixed(2)}</b>. ${r<-0.3?'Les élèves les plus absents ont tendance à obtenir de moins bons résultats.':'Lien faible dans les données actuelles.'}`)}
+function tRes(){const pr=S.users.filter(u=>u.role=='teacher').map(u=>({u,h:sum(S.creneaux.filter(c=>c.profId==u.id).map(hrs)),j:new Set(S.creneaux.filter(c=>c.profId==u.id).map(c=>c.jour)).size})),sl=S.salles.map(s=>({s,h:sum(S.creneaux.filter(c=>c.salleId==s.id).map(hrs))})),
+ conf=S.creneaux.filter((a,i)=>S.creneaux.some((b,j)=>j>i&&a.jour==b.jour&&a.debut<b.fin&&b.debut<a.fin&&(a.profId==b.profId||a.salleId==b.salleId||a.classeId==b.classeId))).length;
+ return kp([['Heures / semaine',sum(pr.map(x=>x.h))],['Conflits d’horaires',conf],['Enseignants en surcharge',pr.filter(x=>x.h>20).length],['Salles sous-utilisées',sl.filter(x=>x.h/22<.5).length]])
+ +box('Charge horaire par enseignant',pr.map(x=>br(x.u.nom,x.h,24,`${x.h} h · ${x.j} j`,x.h>20?'w':x.h<12?'lo':'ok')).join('')+'<p class=mu>Orange : surcharge (> 20 h) · Bleu : sous-charge (< 12 h)</p>')
+ +box('Taux d’occupation des salles',sl.map(x=>br(x.s.nom,x.h,22,Math.round(x.h/22*100)+'%',x.h/22<.5?'lo':'ok')).join(''))}
+function tCom(){const pa=S.users.filter(u=>u.role=='parent'),an=S.msgs.filter(m=>m.to=='role:parent'||m.to=='all'),lus=sum(an.map(m=>m.rd.filter(i=>pa.some(p=>p.id==i)).length)),sans=pa.filter(p=>!an.some(m=>m.rd.includes(p.id)));
+ return kp([['Messages échangés',S.msgs.length],['Annonces aux parents',an.length],['Taux de lecture',pct(lus,pa.length*an.length)+'%'],['Parents sans lecture',sans.length]])
+ +box('Taux de lecture par annonce',an.map(m=>br(m.subj,m.rd.filter(i=>pa.some(p=>p.id==i)).length,pa.length,pct(m.rd.filter(i=>pa.some(p=>p.id==i)).length,pa.length)+'%')).join(''))
+ +box('Parents qui ne consultent pas les messages',sans.length?tbl(['Parent','Enfant(s)'],sans.map(p=>[esc(p.nom),esc(S.eleves.filter(e=>e.parentId==p.id).map(e=>e.nom).join(', '))]))+'<p class=mu>Recommandation : contact téléphonique ou rendez-vous.</p>':'<p>Tous les parents consultent les messages.</p>')}
+function risques(){return S.eleves.map(e=>{const g=gm(e.id),ab=absN(e.id),d=due(e.id),r=[];let s=0;
+ if(g!=null&&g<10){s+=40;r.push('Moyenne '+f2(g)+'/20')}else if(g!=null&&g<12)s+=15;
+ if(ab>=5){s+=30;r.push(ab+' absences')}else if(ab>=3)s+=10;
+ if(d>0){s+=d>=S.tarif/2?30:15;r.push('Impayé '+d+' DT')}
+ return{e,g,ab,d,s,r}}).filter(x=>x.s>=30).sort((a,b)=>b.s-a.s)}
+function convoquer(id){const e=S.eleves.find(x=>x.id==id);send(me.id,e.parentId,'Convocation – '+e.nom,'Nous vous invitons à prendre contact avec la direction au sujet de la situation scolaire de votre enfant.');log('Convocation parent : '+e.nom);save();toast('Message de convocation envoyé au parent')}
+function tRisk(){const rs=risques(),both=rs.filter(x=>x.g!=null&&x.g<10&&x.ab>=5);
+ return kp([['Élèves à risque',rs.length],['Risque élevé',rs.filter(x=>x.s>=70).length],['Absences + baisse de résultats',both.length],['Risque d’impayé',rs.filter(x=>x.d>0).length]])
+ +box('Alertes d’intervention précoce (Early Warning)',rs.length?tbl(['Élève','Classe','Signaux','Niveau',''],rs.map(x=>[esc(x.e.nom),esc(lab('classes',x.e.classeId)),x.r.join(' · '),`<b style="color:var(--rd)">${x.s>=70?'Élevé':x.s>=50?'Moyen':'Surveillance'}</b>`,x.e.parentId?`<button class=ghost onclick="convoquer('${x.e.id}')">Convoquer le parent</button>`:''])):'<p>Aucun élève à risque détecté.</p>')}
+function reco(){const R=[],att=S.tarif*S.eleves.length,enc=sum(S.paiements.map(p=>p.montant)),cl=dClasses(),rk=risques(),nb=S.eleves.filter(e=>due(e.id)>0).length;
+ if(att&&pct(enc,att)<95)R.push(`Taux de recouvrement de ${pct(enc,att)} % : lancer une relance auprès des ${nb} famille(s) en retard.`);
+ cl.filter(x=>x.p>90).forEach(x=>R.push(`La classe ${lab('classes',x.c.id)} est saturée : ouvrir une section ou réaffecter des élèves.`));
+ cl.filter(x=>x.p<40).forEach(x=>R.push(`La classe ${lab('classes',x.c.id)} est sous-remplie (${x.p} %) : envisager un regroupement ou une campagne d’inscription.`));
+ if(rk.length)R.push(`${rk.length} élève(s) à risque : organiser un soutien pédagogique et convoquer les familles.`);
+ S.users.filter(u=>u.role=='teacher').forEach(u=>{const h=sum(S.creneaux.filter(c=>c.profId==u.id).map(hrs));if(h&&h<12)R.push(`${u.nom} est en sous-charge (${h} h) : lui confier des heures de soutien.`)});
+ return R}
+function tStr(){const h=Object.entries(H()),n=h.length,vs=h.map(x=>x[1]),mx=(n-1)/2,my=avg(vs),b=sum(vs.map((v,i)=>(i-mx)*(v-my)))/(sum(vs.map((_,i)=>(i-mx)**2))||1),prev=Math.max(0,Math.round(my+b*(n-mx))),g=ui.sc||0,proj=Math.round(prev*(1+g/100)),k=S.eleves.length?proj/S.eleves.length:1,nt=S.users.filter(u=>u.role=='teacher').length;
+ const need=[['Classes',S.classes.length,Math.ceil(S.classes.length*k)],['Enseignants',nt,Math.ceil(nt*k)],['Salles',S.salles.length,Math.ceil(S.salles.length*k)]];
+ return kp([['Prévision N+1',prev],['Scénario ('+(g>0?'+':'')+g+'%)',proj],['Tendance / an',(b>=0?'+':'')+b.toFixed(1)],['Élèves actuels',S.eleves.length]])
+ +box('Simulation de scénarios d’effectifs',`<div class=row>${[-10,0,10,20].map(v=>`<button class="${v==g?'pri':'ghost'}" onclick="ui.sc=${v};render()">${v>0?'+':''}${v} %</button>`).join('')}</div>`+h.map(([a,v])=>br(a,v,Math.max(...vs,proj,1))).join('')+br('Prévision',proj,Math.max(...vs,proj,1),proj,'lo'))
+ +box('Besoins estimés (à ratio constant)',tbl(['Ressource','Actuel','Besoin','Écart'],need.map(x=>[x[0],x[1],x[2],`<b>${x[2]-x[1]>0?'+':''}${x[2]-x[1]}</b>`])))
+ +box('Recommandations automatiques pour la direction',reco().length?'<ul>'+reco().map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>':'<p>Aucune action prioritaire détectée.</p>')}
+const TABS=[['gen','Général',tGen],['fin','Financier',tFin],['ped','Pédagogique',tPed],['abs','Absences',tAbs],['res','Ressources',tRes],['com','Communication',tCom],['risk','Risques',tRisk],['str','Stratégique',tStr]];
+function bi(){const t=TABS.find(x=>x[0]==ui.bt)||TABS[0];return`<h1>Décisionnel (BI)</h1><div class="row noprint">${TABS.map(x=>`<button class="${x[0]==t[0]?'pri':'ghost'}" onclick="ui.bt='${x[0]}';render()">${x[1]}</button>`).join('')}</div>${t[2]()}`}
+/* ---------- Super administrateur : gestion des écoles (SaaS) ---------- */
+function ecoles(){const es=Object.entries(DB.ecoles);
+ return`<h1>Plateforme Madrasti</h1>${kp([['Écoles',es.length],['Actives',es.filter(([,s])=>s.actif).length],['Élèves (total)',sum(es.map(([,s])=>s.eleves.length))],['Encaissé (total)',sum(es.map(([,s])=>sum(s.paiements.map(p=>p.montant))))+' DT']])}<div class=row><button class=pri onclick=newEcole()>Ajouter une école</button><button class=dg onclick="ask('Remettre toute la plateforme à l’état initial de démonstration ?',()=>{DB=seedDB();save();render()})">Réinitialiser la démo</button></div><div class=tw><table><tr><th>École<th>Code<th>Plan<th>Élèves<th>Comptes<th>Statut<th></tr>${es.map(([k,s])=>`<tr><td>${esc(s.nom)}<td>${k}<td>${s.plan}<td>${s.eleves.length}<td>${s.users.length+s.eleves.filter(e=>e.login).length}<td>${s.actif?'Active':'Suspendue'}<td><button class=ghost onclick="togEcole('${k}')">${s.actif?'Suspendre':'Réactiver'}</button> <button class=dg onclick="delEcole('${k}')">Supprimer</button></tr>`).join('')}</table></div>`}
+function newEcole(){dlg(`<h2>Nouvelle école</h2><form onsubmit="return saveEcole(this)"><label>Nom de l’école<input name=nom required></label><label>Code (identifiant dans l’URL)<input name=code pattern="[a-z0-9\-]{3,40}" required placeholder="ecole-exemple"></label><label>Plan<select name=plan><option>Gratuit<option>Standard<option>Premium</select></label><label>Année scolaire<input name=annee value="2026-2027" required></label><label>Tarif annuel (DT)<input name=tarif type=number value=1500 required></label><label>Administrateur (nom)<input name=an required></label><label>Identifiant administrateur<input name=al value=admin required></label><label>Mot de passe administrateur<input name=ap required minlength=6></label><label style="flex-direction:row;align-items:center;gap:.5rem"><input type=checkbox name=demo style="width:auto"> Avec données de démonstration</label><div class=row><button type=button class=ghost onclick=closeD()>Annuler</button><button class=pri>Créer</button></div></form>`)}
+function saveEcole(f){const k=f.code.value.trim();if(DB.ecoles[k]){toast('Ce code existe déjà.');return false}let s;
+ if(f.demo.checked){s=finish(JSON.parse(JSON.stringify(seed())),f.nom.value,f.plan.value,f.an.value,'Directeur');s.annee=f.annee.value;s.tarif=+f.tarif.value;const u=s.users.find(x=>x.id=='u1');u.login=f.al.value;u.pwd=f.ap.value}
+ else s=blank(f.nom.value,f.plan.value,f.annee.value,+f.tarif.value,f.an.value,f.al.value,f.ap.value);
+ DB.ecoles[k]=s;save();closeD();toast('École créée : '+f.nom.value);render();return false}
+function togEcole(k){DB.ecoles[k].actif=!DB.ecoles[k].actif;save();render()}
+function delEcole(k){ask('Supprimer définitivement cette école et toutes ses données ?',()=>{delete DB.ecoles[k];save();render()})}
+const NAV={admin:['dash','classes','matieres','salles','eleves','profs','parents','creneaux','notes','bulletin','paiements','devoirs','msgs','journal'],teacher:['creneaux','notes','bulletin','devoirs','msgs'],parent:['dash','creneaux','notes','bulletin','paiements','devoirs','msgs'],student:['dash','creneaux','notes','bulletin','devoirs','msgs'],compta:['eleves','paiements','msgs']};
+NAV.admin.splice(9,0,'absences');NAV.admin.splice(1,0,'bi');NAV.teacher.splice(2,0,'absences');NAV.parent.splice(4,0,'absences');NAV.student.splice(4,0,'absences');
+NAV.director=['dash','bi','classes','eleves','creneaux','notes','bulletin','paiements','absences','msgs'];NAV.superadmin=['ecoles'];
+const NT={dash:'Tableau de bord',bulletin:'Bulletins',msgs:'Messagerie',journal:'Journal',...Object.fromEntries(Object.entries(E).map(([k,e])=>[k,e.t]))};
+NT.bi='Décisionnel (BI)';NT.ecoles='Écoles (SaaS)';
+/* ---------- CRUD générique ---------- */
+function inp([k,l,t='text',o],v){let h;
+ if(Array.isArray(t))h=`<select name=${k}>${t.map(x=>`<option ${x==v?'selected':''}>${x}</option>`).join('')}</select>`;
+ else if(NAME[t])h=`<select name=${k}>${rows(t).map(r=>`<option value=${r.id} ${r.id==v?'selected':''}>${esc(NAME[t](r))}</option>`).join('')}</select>`;
+ else h=`<input name=${k} type=${t} value="${esc(v)}" step=any ${o?'':'required'}>`;
+ return`<label>${l}${h}</label>`}
+function openForm(k,id){const e=E[k],r=id?rows(k).find(x=>x.id==id):{};dlg(`<h2>${id?'Modifier':'Ajouter'} · ${e.t}</h2><form onsubmit="return sub('${k}','${id||''}',this)">${e.f.map(f=>inp(f,r[f[0]]??'')).join('')}<div class=row><button type=button class=ghost onclick=closeD()>Annuler</button><button class=pri>Enregistrer</button></div></form>`)}
+function sub(k,id,fm){const e=E[k],c=COLL[k]||k,fd=Object.fromEntries(new FormData(fm));e.f.forEach(f=>{if(f[2]=='number')fd[f[0]]=+fd[f[0]]});
+ const old=id&&S[c].find(x=>x.id==id),rec=old?{...old,...fd}:{id:newId(),...fd,...(e.def?e.def():{}),...(e.ann?{annee:S.annee}:{})};
+ const er=e.chk&&e.chk(rec);if(er){toast(er);return false}
+ if(old){log(`Modification ${e.t} : ${JSON.stringify(Object.fromEntries(Object.keys(fd).map(x=>[x,old[x]])))} → ${JSON.stringify(fd)}`);Object.assign(old,rec)}
+ else{S[c].push(rec);log(`Ajout ${e.t} : ${JSON.stringify(fd)}`);e.after&&e.after(rec)}
+ save();closeD();render();return false}
+function del(k,id){const e=E[k],c=COLL[k]||k,r=S[c].find(x=>x.id==id),m=e.ref&&e.ref(r);
+ if(m&&!e.soft){toast('Suppression impossible : '+m+'.');return}
+ ask((m?'Attention : '+m+'. ':'')+'Supprimer cet enregistrement ?',()=>{S[c]=S[c].filter(x=>x.id!=id);if(k=='devoirs')S.depots=S.depots.filter(d=>d.devoirId!=id);log(`Suppression ${e.t} : ${JSON.stringify(r)}`);save();render()})}
+function list(k){const e=E[k],can=e.w.includes(me.role),fm=Object.fromEntries(e.f.map(f=>[f[0],f]));fm.annee=['annee','Année'];
+ let rs=rows(k).filter(r=>!e.vis||e.vis(r));if(e.sort)rs=[...rs].sort(e.sort);
+ const cell=(r,x)=>{const t=fm[x][2];return NAME[t]?esc(lab(t,r[x])):esc(r[x])};
+ return`<h1>${e.t}</h1>${can?`<button class=pri onclick="openForm('${k}')">Ajouter</button>`:''}${e.top?e.top():''}`+(e.grid&&!can?'':rs.length?`<div class=tw><table><tr>${e.c.map(x=>`<th>${fm[x][1]}`).join('')}<th></tr>${rs.map(r=>`<tr>${e.c.map(x=>`<td>${cell(r,x)}`).join('')}<td>${e.act?e.act(r):''}${can?` <button class=ghost onclick="openForm('${k}','${r.id}')">Modifier</button> <button class=dg onclick="del('${k}','${r.id}')">Supprimer</button>`:''}</tr>`).join('')}</table></div>`:`<p class=mu>${can?'Aucun enregistrement. Cliquez sur « Ajouter » pour commencer.':'Rien à afficher pour le moment.'}</p>`)}
+/* ---------- notes & bulletin ---------- */
+const f2=x=>x==null?'—':x.toFixed(2);
+function calc(eid,tri){const ns=S.notes.filter(n=>n.eleveId==eid&&(!tri||tri=='Tous'||n.trim==tri));let ts=0,tc=0;
+ const ls=[...new Set(ns.map(n=>n.matiereId))].map(id=>{const m=S.matieres.find(x=>x.id==id)||{nom:'?',coef:1},v=ns.filter(n=>n.matiereId==id),mo=v.reduce((a,n)=>a+n.valeur,0)/v.length;ts+=mo*m.coef;tc+=m.coef;return{m,v,mo}});return{ls,g:tc?ts/tc:null}}
+function bulletin(){const ks=['parent','student'].includes(me.role)?kids():S.eleves;if(!ks.length)return'<h1>Bulletins</h1><p class=mu>Aucun élève.</p>';
+ if(!ks.some(k=>k.id==ui.el))ui.el=ks[0].id;const el=ks.find(k=>k.id==ui.el),{ls,g}=calc(el.id,ui.tri);
+ return`<h1>Bulletin</h1><div class="row noprint"><label>Élève<select onchange="ui.el=this.value;render()">${ks.map(k=>`<option value=${k.id} ${k.id==ui.el?'selected':''}>${esc(k.nom)}</option>`).join('')}</select></label><label>Période<select onchange="ui.tri=this.value;render()">${['Tous','T1','T2','T3'].map(t=>`<option ${t==ui.tri?'selected':''}>${t}</option>`).join('')}</select></label><button class=pri onclick="try{print()}catch(e){toast('Impression indisponible ici')}">Imprimer / PDF</button></div>
+ <p><b>${esc(el.nom)}</b> · ${esc(lab('classes',el.classeId))} · ${S.annee} · Période : ${ui.tri}</p><div class=tw><table><tr><th>Matière<th>Notes<th>Moyenne<th>Coef.</tr>${ls.map(x=>`<tr><td>${esc(x.m.nom)}<td>${x.v.map(n=>n.valeur).join(' · ')}<td>${f2(x.mo)}<td>${x.m.coef}</tr>`).join('')}<tr><th colspan=2>Moyenne générale<th colspan=2>${f2(g)} / 20</tr></table></div>`}
+/* ---------- paiements ---------- */
+function receipt(id){const p=S.paiements.find(x=>x.id==id),e=S.eleves.find(x=>x.id==p.eleveId)||{};dlg(`<h2>Reçu n° ${p.id}</h2><p>École Abou El Kacem Chebbi · ${p.annee}</p><p>Élève : <b>${esc(e.nom)}</b><br>Montant : <b>${p.montant} DT</b><br>Date : ${p.date} · Mode : ${p.mode}<br>Solde restant : ${due(p.eleveId)} DT</p><div class=row><button class=ghost onclick=closeD()>Fermer</button><button class=pri onclick="try{print()}catch(e){toast('Impression indisponible ici')}">Imprimer / PDF</button></div>`)}
+function relances(){let n=0;S.eleves.forEach(e=>{if(e.parentId&&due(e.id)>0){send(me.id,e.parentId,'Rappel de paiement – '+e.nom,`Solde restant à régler : ${due(e.id)} DT. Merci de régulariser la situation.`);n++}});log(`Relances envoyées : ${n}`);save();toast(n+' relance(s) envoyée(s)')}
+/* ---------- devoirs ---------- */
+function depots(id){const d=S.devoirs.find(x=>x.id==id),cl=S.eleves.filter(e=>e.classeId==d.classeId),dep=e=>S.depots.find(x=>x.devoirId==id&&x.eleveId==e);
+ const st=x=>!x?'Non rendu':x.note!==undefined?`Noté : ${x.note}/20`:x.retard?'Rendu en retard':'Rendu',corr=d.corrige&&today()>d.due?`<p><b>Corrigé :</b> ${esc(d.corrige)}</p>`:'';
+ let h=`<h2>${esc(d.titre)}</h2><p class=mu>${esc(lab('matieres',d.matiereId))} · à rendre le ${d.due}</p><p>${esc(d.desc)}</p>`;
+ if(me.role=='student'){const x=dep(me.id);h+=corr+`<p>Statut : <b>${st(x)}</b></p>${x&&x.comm?`<p>Commentaire : ${esc(x.comm)}</p>`:''}`+(x&&today()>d.due?'<p class=mu>Dépôt clôturé.</p>':`<form onsubmit="return rendre('${id}',this)"><label>Votre travail<textarea name=texte rows=4 required>${esc(x?x.texte:'')}</textarea></label><label>Fichier<input type=file name=f></label><div class=row><button class=pri>${x?'Remplacer':'Déposer'}</button></div></form>`)}
+ else if(me.role=='parent'){h+=corr+kids().filter(k=>k.classeId==d.classeId).map(k=>{const x=dep(k.id);return`<div class=card><b>${esc(k.nom)}</b> : ${st(x)}${x&&x.comm?`\nCommentaire : ${esc(x.comm)}`:''}</div>`}).join('')+((d.vu||[]).includes(me.id)?'<p>Marqué comme vu ✓</p>':`<button class=pri onclick="vu('${id}')">Marquer comme vu</button>`)}
+ else h+=`<form onsubmit="return noter('${id}',this)">`+cl.map(e=>{const x=dep(e.id);return`<div class=card><b>${esc(e.nom)}</b> · ${st(x)}${x?`\n${esc(x.texte)}${x.fichier?' · 📎 '+esc(x.fichier):''}<div class=row><label>Note /20<input name="n_${e.id}" type=number min=0 max=20 step=any value="${x.note??''}"></label><label>Commentaire<input name="c_${e.id}" value="${esc(x.comm||'')}"></label></div>`:''}</div>`}).join('')+`<label>Corrigé (texte ou nom de fichier)<textarea name=corrige rows=2>${esc(d.corrige||'')}</textarea></label><div class=row><button type=button class=ghost onclick=closeD()>Fermer</button><button class=pri>Enregistrer</button></div></form>`;
+ dlg(h)}
+function rendre(id,fm){const d=S.devoirs.find(x=>x.id==id),f=fm.f.files[0],x=S.depots.find(y=>y.devoirId==id&&y.eleveId==me.id),o={texte:fm.texte.value,fichier:f?f.name:x?x.fichier:'',date:now(),retard:today()>d.due};
+ if(x)Object.assign(x,o);else S.depots.push({id:newId(),devoirId:id,eleveId:me.id,...o});
+ send(me.id,d.profId,'Travail déposé : '+d.titre,`${me.nom} a déposé son travail.`);log('Dépôt devoir '+d.titre);save();closeD();toast('Travail déposé · enseignant notifié');render();return false}
+function noter(id,fm){const d=S.devoirs.find(x=>x.id==id);d.corrige=fm.corrige.value;
+ S.eleves.filter(e=>e.classeId==d.classeId).forEach(e=>{const x=S.depots.find(y=>y.devoirId==id&&y.eleveId==e.id),n=fm['n_'+e.id];if(!x||!n||n.value==='')return;const ch=x.note!==+n.value;x.note=+n.value;x.comm=fm['c_'+e.id].value;
+  if(ch)[e.parentId,e.login&&e.id].filter(Boolean).forEach(t=>send(me.id,t,'Note publiée : '+d.titre,`${e.nom} : ${x.note}/20. ${x.comm}`))});
+ log('Notation devoir '+d.titre);save();closeD();toast('Notes enregistrées · élèves et parents notifiés');return false}
+function vu(id){const d=S.devoirs.find(x=>x.id==id);(d.vu=d.vu||[]).push(me.id);save();closeD();render()}
+/* ---------- messagerie ---------- */
+const mine=m=>m.to==me.id||m.to=='all'||m.to=='role:'+me.role;
+function dests(){const a=accts();
+ if(['admin','director'].includes(me.role))return[{id:'all',nom:'Annonce : tout le monde'},{id:'role:parent',nom:'Annonce : tous les parents'},{id:'role:teacher',nom:'Annonce : tous les enseignants'},{id:'role:student',nom:'Annonce : tous les élèves'},...a.filter(x=>x.id!=me.id)];
+ if(me.role=='teacher'){const cl=[...S.classes.filter(c=>c.profId==me.id).map(c=>c.id),...S.creneaux.filter(c=>c.profId==me.id).map(c=>c.classeId)],p=S.eleves.filter(e=>cl.includes(e.classeId)).map(e=>e.parentId);return a.filter(x=>x.role=='admin'||p.includes(x.id))}
+ if(me.role=='parent'){const cl=kidCls(),t=[...S.classes.filter(c=>cl.includes(c.id)).map(c=>c.profId),...S.creneaux.filter(c=>cl.includes(c.classeId)).map(c=>c.profId)];return a.filter(x=>x.role=='admin'||t.includes(x.id))}
+ if(me.role=='student')return a.filter(x=>x.role=='admin');
+ return a.filter(x=>x.role=='parent'||x.role=='admin')}
+function msgs(){const tab=ui.tab,l=[...S.msgs].reverse().filter(m=>tab=='in'?mine(m)&&m.from!=me.id&&!m.hid.includes(me.id):m.from==me.id).sort((a,b)=>b.date.localeCompare(a.date));
+ const h=`<h1>Messagerie</h1><div class=row><button class=pri onclick=compose()>Nouveau message</button><button class="${tab=='in'?'pri':'ghost'}" onclick="ui.tab='in';render()">Reçus</button><button class="${tab=='out'?'pri':'ghost'}" onclick="ui.tab='out';render()">Envoyés</button></div>`+
+ (l.length?l.map(m=>{const nw=tab=='in'&&!m.rd.includes(me.id);return`<div class="card ${nw?'new':''}"><b>${esc(m.subj)}</b>${nw?' · nouveau':''}\n<span class=mu>${tab=='in'?'De '+esc(nomOf(m.from)):'À '+esc(m.to=='all'||m.to.startsWith('role:')?'annonce ('+m.to+')':nomOf(m.to))} · ${m.date}</span>\n${esc(m.body)}${tab=='in'?`\n<button class=ghost onclick="hide('${m.id}')">Masquer</button>`:''}</div>`}).join(''):'<p class=mu>Aucun message.</p>');
+ if(tab=='in'){l.forEach(m=>{if(!m.rd.includes(me.id))m.rd.push(me.id)});save()}return h}
+const hide=id=>{S.msgs.find(m=>m.id==id).hid.push(me.id);save();render()};
+function compose(){dlg(`<h2>Nouveau message</h2><form onsubmit="return sendMsg(this)"><label>Destinataire<select name=to>${dests().map(x=>`<option value="${x.id}">${esc(x.nom)}</option>`).join('')}</select></label><label>Objet<input name=subj required></label><label>Message<textarea name=body rows=5 required></textarea></label><p class=mu>Un message envoyé ne peut plus être modifié ni supprimé.</p><div class=row><button type=button class=ghost onclick=closeD()>Annuler</button><button class=pri>Envoyer</button></div></form>`)}
+function sendMsg(fm){if(!fm.to.value){toast('Aucun destinataire autorisé.');return false}send(me.id,fm.to.value,fm.subj.value,fm.body.value);ui.tab='out';save();closeD();toast('Message envoyé · destinataire notifié');render();return false}
+/* ---------- tableau de bord, journal ---------- */
+function dash(){let h=`<h1>Bonjour, ${esc(me.nom)}</h1><p class=mu>Année scolaire ${S.annee}</p>`;
+ if(['admin','director'].includes(me.role)){const enc=S.paiements.reduce((a,p)=>a+p.montant,0),imp=S.eleves.reduce((a,e)=>a+Math.max(0,due(e.id)),0);
+  h+=`<div class=st>${[['Élèves',S.eleves.length],['Classes',S.classes.length],['Encaissé',enc+' DT'],['Impayés',imp+' DT']].map(([l,v])=>`<div><b>${v}</b>${l}</div>`).join('')}</div><div class=row style="${me.role=='admin'?'':'display:none'}"><button class=ghost onclick=tarif()>Tarif annuel : ${S.tarif} DT</button></div>`}
+ return h+kids().map(k=>`<div class=card><b>${esc(k.nom)}</b> · ${esc(lab('classes',k.classeId))}\nMoyenne générale : <b>${f2(calc(k.id).g)}</b>${me.role=='parent'?` · Solde restant : <b>${due(k.id)} DT</b>`:''}</div>`).join('')}
+function profil(){dlg(`<h2>Mon profil</h2><form onsubmit="return saveProfil(this)"><label>Nom<input name=nom value="${esc(me.nom)}" required></label><label>Identifiant<input name=login value="${esc(me.login)}" required></label><label>Mot de passe<input name=pwd value="${esc(me.pwd)}" required></label><div class=row><button type=button class=ghost onclick=closeD()>Annuler</button><button class=pri>Enregistrer</button></div></form>`)}
+function saveProfil(fm){const r={nom:fm.nom.value,login:fm.login.value,pwd:fm.pwd.value},er=uniq({id:me.id,login:r.login});if(er){toast(er);return false}
+ const t=me.role=='student'?S.eleves.find(x=>x.id==me.id):S.users.find(x=>x.id==me.id);Object.assign(t,r);Object.assign(me,r);log('Modification du profil');save();closeD();toast('Profil mis à jour');render();return false}
+function tarif(){dlg(`<h2>Tarif annuel</h2><form onsubmit="S.tarif=+this.v.value;log('Tarif annuel : '+S.tarif);save();closeD();render();return false"><label>Montant par élève (DT)<input name=v type=number min=0 value="${S.tarif}" required></label><div class=row><button class=pri>Enregistrer</button></div></form>`)}
+const jr=()=>`<h1>Journal des modifications</h1><div class=tw><table><tr><th>Date<th>Utilisateur<th>Action</tr>${S.log.map(l=>`<tr><td>${l.d}<td>${esc(l.u)}<td>${esc(l.a)}</tr>`).join('')}</table></div>`;
+/* ---------- connexion & rendu ---------- */
+function login(u,p,slug){
+ if(!slug){if(u==DB.sa.login&&p==DB.sa.pwd){S=null;SLUG=null;me={id:'sa',role:'superadmin',nom:'Super administrateur'};view='';render();return false}toast('Identifiants super admin incorrects.');return false}
+ const s=DB.ecoles[slug];if(!s){toast('École introuvable.');return false}
+ if(!s.actif){toast('Cette école est suspendue. Contactez l’administrateur de la plateforme.');return false}
+ const a=[...s.users,...s.eleves.map(e=>({...e,role:'student'}))].find(x=>x.login&&x.login==u&&x.pwd==p);if(!a){toast('Identifiant ou mot de passe incorrect.');return false}
+ S=s;SLUG=slug;me=a;view='';log('Connexion');save();render();return false}
+function loginOld(u,p){const a=[...S.users,...S.eleves.map(e=>({...e,role:'student'}))].find(x=>x.login&&x.login==u&&x.pwd==p);if(!a){toast('Identifiant ou mot de passe incorrect.');return false}me=a;view='';log('Connexion');save();render();return false}
+function loginView(){const o=Object.entries(DB.ecoles).map(([k,s])=>`<option value=${k}>${esc(s.nom)}</option>`).join('')+'<option value="">— Plateforme (super admin) —</option>';
+ $('#app').innerHTML=`<div class=fl aria-hidden=true><i style="left:5%;top:10%">أ</i><i style="left:84%;top:9%;animation-delay:-2s">ب</i><i style="left:10%;top:72%;animation-delay:-4s">✐</i><i style="left:86%;top:64%;animation-delay:-1s">a²+b²</i><i style="left:46%;top:86%;animation-delay:-3s">٣</i><i style="left:70%;top:82%;animation-delay:-5s">ABC</i><i style="left:28%;top:6%;animation-delay:-6s">π</i></div><main class=lg><h1>Madrasti</h1><p class=mu>Plateforme SaaS de gestion scolaire multi-écoles</p><form onsubmit="return login(this.u.value,this.p.value,this.e.value)"><label>École<select name=e>${o}</select></label><label>Identifiant<input name=u required autocomplete=username></label><label>Mot de passe<input name=p type=password required autocomplete=current-password></label><button class=pri>Se connecter</button></form><p class=mu>Comptes de démonstration (choisissez l’école puis cliquez) :</p><div class=row>${[['admin','Administrateur'],['directeur','Directeur'],['prof','Enseignant'],['compta','Comptable'],['parent','Parent'],['eleve','Élève']].map(([u,l])=>`<button class=ghost onclick="demo('${u}')">${l}</button>`).join('')}<button class=ghost onclick="demo('superadmin')">Super admin</button></div></main>`}
+function demo(u){const e=$('select[name=e]');login(u,u,u=='superadmin'?'':(e.value||Object.keys(DB.ecoles)[0]))}
+function loginViewOld(){$('#app').innerHTML=`<div class=fl aria-hidden=true><i style="left:5%;top:10%">أ</i><i style="left:84%;top:9%;animation-delay:-2s">ب</i><i style="left:10%;top:72%;animation-delay:-4s">✐</i><i style="left:86%;top:64%;animation-delay:-1s">a²+b²</i><i style="left:46%;top:86%;animation-delay:-3s">٣</i><i style="left:70%;top:82%;animation-delay:-5s">ABC</i><i style="left:28%;top:6%;animation-delay:-6s">π</i></div><main class=lg><h1>École Abou El Kacem Chebbi</h1><p class=mu>Gestion de l’école primaire</p><form onsubmit="return login(this.u.value,this.p.value)"><label>Identifiant<input name=u required autocomplete=username></label><label>Mot de passe<input name=p type=password required autocomplete=current-password></label><button class=pri>Se connecter</button></form><p class=mu>Comptes de démonstration :</p><div class=row>${[['admin','Direction'],['prof','Enseignant'],['parent','Parent'],['eleve','Élève'],['compta','Comptable']].map(([u,l])=>`<button class=ghost onclick="login('${u}','${u}')">${l}</button>`).join('')}</div></main>`}
+function render(){if(!me)return loginView();const nv=NAV[me.role];if(!nv.includes(view))view=nv[0];
+ const body=E[view]?list(view):({dash,bulletin,msgs,journal:jr,bi,ecoles})[view](),
+ un=(S?S.msgs:[]).filter(m=>mine(m)&&m.from!=me.id&&!m.hid.includes(me.id)&&!m.rd.includes(me.id)).length;
+ $('#app').innerHTML=`<nav><b>${esc(S?S.nom:'Madrasti')}</b>${nv.map(v=>`<button class="${v==view?'on':''}" onclick="view='${v}';render()">${NT[v]}${v=='msgs'&&un?` (${un})`:''}</button>`).join('')}${S?'<button onclick=profil()>Mon profil</button>':''}<button onclick="me=null;render()">Déconnexion</button></nav><main>${body}</main>`;anim()}
+load();render();
+</script></body></html>
